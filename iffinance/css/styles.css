@@ -1,13 +1,13 @@
 body, html {
     margin: 0;
     padding: 0;
-    background-color: #f4d7ff;
+    background-color: #edbfff;
     color: #FFF;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 body > header {
     height: 90px;
-    background-color: rgb(28, 3, 44);
+    background-color: rgb(32, 0, 58);
 }
 body > header .wrapper .flexrow{
     align-items: center;
@@ -25,6 +25,8 @@ header nav ul{
 
 header nav ul li{
     list-style-type: none;
+    display: flex;
+    align-items: center;
 }
 
 header nav ul li a{
@@ -34,8 +36,18 @@ header nav ul li a{
 }
 
 header nav ul li a:hover, .active{
-    border-bottom: 2px solid #f4d7ff;
+    border-bottom: 2px solid #edbfff;
     color: #edbfff;
+}
+
+header nav ul li button{
+    background: #edbfff;
+    color: #FFF;
+    border-radius: 15px;
+    padding: 10px 15px;
+    border: none;
+    margin: 0 0 0 15px;
+    cursor: pointer;
 }
 
 
@@ -59,29 +71,25 @@ aside {
 }
 body > div.wrapper > div > main {
     width: 100%;
-    min-height: calc(100vh - 210px);
+    min-height: calc(100vh - 250px);
+    padding: 20px;
 }
 body > footer {
     height: 120px;
-    background-color: rgb(28, 3, 44);
+    background-color: rgb(32, 0, 58);
 }
 .wrapper{
     margin: 0 auto;
     width: 1000px;
 }
 
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
 .card-stock{
-    width: 300px;
-    background-color: rgb(28, 3, 44);
+    width: 185px;
+    background-color: rgb(32, 0, 58);
     padding: 20px;
-    margin: 50px;
-    border-radius: 20px;}
+    height: fit-content;
+    border-radius: 10px;
+}
 
 .card-stock header{
     display: flex;
@@ -103,4 +111,63 @@ body > footer {
 .card-stock footer{
     display: flex;
     justify-content: space-between;
+}
+
+.modal{
+    background: #2b004e59;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+.modal main {
+    background: #edbfff;
+    width: 300px;
+    border-radius: 10px;
+    padding: 20px 30px;
+}
+
+.modal main h1{
+    color: #000000;
+    margin: 0;
+}
+
+.modal main label{
+    color: #000000;
+    margin: 10px 0 0 0;
+}
+
+.modal main form{
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0 0 0;
+}
+
+.modal main form input[type="text"], .modal main form select{
+    padding: 5px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 1px solid #000000;
+}
+
+.modal main form input[type="submit"], .modal main button{
+    background: rgb(32, 0, 58);
+    color: #ffffff;
+    border-radius: 15px;
+    padding: 10px 15px;
+    border: none;
+    margin: 20px 0 0 0;
+    cursor: pointer;
+}
+
+#cards{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
