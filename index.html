@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFFinance</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrapper header-content">
+            <a href="index.html" class="brand flexrow">
+                <img src="img/logo.svg" alt="Logo IFFinance">
+                <h1><span class="brand-accent">IF</span>Finance</h1>
+            </a>
+            <nav aria-label="Navegação principal">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="quem-somos.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><button type="button" class="btn-add" onclick="openModal('#add')">Adicionar</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="flexrow">
+            <main>
+                <section class="portfolio-summary" aria-label="Resumo da carteira">
+                    <div>
+                        <h2>Minha Carteira</h2>
+                        <p>Gerencie seus ativos de renda variável cadastrados.</p>
+                    </div>
+                    <div class="summary-metrics">
+                        <div class="metric-box">
+                            <span class="metric-label">Total de Ativos</span>
+                            <strong id="summary-assets">0</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Patrimônio Total</span>
+                            <strong id="summary-total">US$ 0.00</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="cards">
+                    <div class="card-stock" id="AAPL" onmouseenter="showButtons(event)" onmouseleave="hideButtons(event)">
+                        <header>
+                            <h2>AAPL</h2>
+                            <h3>Nasdaq</h3>
+                        </header>
+                        <main>
+                            <span>▲ US$ <span>235.00</span></span>
+                        </main>
+                        <footer>
+                            <span>Ativos: <span>10</span></span>
+                            <span class="total">US$ <span>2,350.00</span></span>
+                        </footer>
+                        <div class="buttons">
+                            <button type="button" onclick="openEditCard(event)">Editar</button>
+                            <button type="button" class="btn-delete" onclick="deleteCard(event)">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="wrapper footer-content">
+            <div class="footer-brand">
+                <strong><span class="brand-accent">IF</span>Finance</strong>
+                <span>Controle de carteira de ações</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="quem-somos.html">Quem Somos</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="add" onclick="handleModalBackdrop(event, '#add')" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+        <main>
+            <h1 id="modal-add-title">Cadastrar</h1>
+            <form onsubmit="addTicker(event)">
+                <label for="ticker">Ticker:</label>
+                <input type="text" id="ticker" name="ticker" placeholder="Ex: AAPL" required>
+
+                <label for="bolsa">Bolsa:</label>
+                <select id="bolsa" name="bolsa">
+                    <option value="Nasdaq">Nasdaq</option>
+                    <option value="NYSE" selected>NYSE</option>
+                    <option value="B3">B3</option>
+                </select>
+
+                <label for="valor">Valor (US$):</label>
+                <input type="text" id="valor" name="valor" inputmode="decimal" placeholder="Ex: 235.00" required>
+
+                <label for="ativos">Ativos:</label>
+                <input type="number" id="ativos" name="ativos" min="1" step="1" placeholder="Ex: 10" required>
+
+                <div class="modal-actions">
+                    <input type="submit" value="Cadastrar">
+                    <button type="button" class="btn-secondary" onclick="closeModal('#add')">Fechar</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <div class="modal" id="edit" onclick="handleModalBackdrop(event, '#edit')" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+        <main>
+            <h1 id="modal-edit-title">Editar</h1>
+            <form onsubmit="editTicker(event)">
+                <input type="hidden" id="idcard" name="idcard">
+
+                <label for="editticker">Ticker:</label>
+                <input type="text" id="editticker" name="ticker" required>
+
+                <label for="editbolsa">Bolsa:</label>
+                <select id="editbolsa" name="bolsa">
+                    <option value="Nasdaq">Nasdaq</option>
+                    <option value="NYSE">NYSE</option>
+                    <option value="B3">B3</option>
+                </select>
+
+                <label for="editvalor">Valor (US$):</label>
+                <input type="text" id="editvalor" name="valor" inputmode="decimal" required>
+
+                <label for="editativos">Ativos:</label>
+                <input type="number" id="editativos" name="ativos" min="1" step="1" required>
+
+                <div class="modal-actions">
+                    <input type="submit" value="Editar">
+                    <button type="button" class="btn-secondary" onclick="closeModal('#edit')">Fechar</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
